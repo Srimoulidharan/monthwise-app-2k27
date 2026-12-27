@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Monthwise</title>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1d4ed8"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7fd;--yel:#f5b700;--card:#fff;--ink:#0f1f3d;--mut:#5a6b8c;--line:#dde6f5;--acc:#1d4ed8;--ok:#2f8f5b;--warn:#d98a0b;--bad:#c0392b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:'Bricolage Grotesque',Figtree,sans-serif;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+.card{background:var(--card);border-radius:18px;box-shadow:0 1px 2px rgba(15,31,61,.06),0 6px 20px rgba(15,31,61,.05);padding:18px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#e3ecff;color:var(--acc)}.btn.sm{padding:5px 11px;font-size:13px;border-radius:9px}.btn.yel{background:var(--yel);color:var(--ink)}.btn.red{background:#fbe9e6;color:var(--bad)}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 4px}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:8px}.mut{color:var(--mut)}.sm{font-size:13px}
+.auth{max-width:400px;margin:6vh auto;padding:16px}.auth .brand{font-size:30px;color:var(--acc);margin-bottom:4px}
+.tabs{display:flex;gap:6px;margin:16px 0 4px}.tabs button{flex:1;border:0;background:#eaf0ff;padding:8px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--mut)}.tabs .on{background:var(--acc);color:#fff}
+.shell{display:grid;grid-template-columns:210px 1fr;min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.side .brand{font-size:24px;color:var(--acc);padding:0 10px 18px}
+.nav{border:0;background:none;text-align:left;padding:10px 12px;border-radius:11px;cursor:pointer;font-weight:500;color:var(--mut)}
+.nav.on{background:#fff1bf;color:var(--ink);font-weight:600}
+main{padding:22px clamp(14px,3vw,34px) 40px;max-width:1100px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:20px}
+.top h1{font-size:26px}.msel{display:flex;gap:6px;align-items:center}.msel input{width:auto}.msel button{width:38px;height:38px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+.big{font:700 28px 'Bricolage Grotesque',sans-serif;margin:6px 0 2px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.bar{height:8px;background:#e6edfa;border-radius:9px;overflow:hidden;margin:10px 0 8px}.bar i{display:block;height:100%;border-radius:9px;transition:width .4s}
+.ribbon{display:flex;height:16px;border-radius:9px;overflow:hidden;gap:2px;margin:12px 0 10px}.ribbon i{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mut)}.legend b{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.tx{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.tag{font-size:12px;background:#eaf0ff;border-radius:20px;padding:2px 9px;color:var(--mut);white-space:nowrap}
+.day{font-weight:600;margin:18px 0 2px;color:var(--mut);font-size:13px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.filters>*{flex:1;min-width:150px}
+.brow{display:grid;grid-template-columns:1fr 110px 110px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+#modal{position:fixed;inset:0;background:rgba(15,31,61,.45);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
+#modal.on{display:flex}#modal .card{width:100%;max-width:460px;max-height:92vh;overflow:auto}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}#toast.on{opacity:1}
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;margin-top:10px}.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mut)}.chart span{display:flex;gap:3px;align-items:flex-end;height:130px;width:100%;justify-content:center}.chart i{width:40%;border-radius:6px 6px 0 0;min-height:2px}
+@media(max-width:760px){.shell{display:block}.side{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:10;border-top:1px solid var(--line);border-right:0;overflow-x:auto}.side .brand,.side .lo{display:none}.nav{padding:8px 11px;font-size:13px;white-space:nowrap}main{padding-bottom:90px}.brow{grid-template-columns:1fr 90px 90px}}
+</style></head><body><div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script>
+const SAV='Savings',SUGG=['Food','Travel','Medical','Mobile & Bills','Shopping & Personal','Miscellaneous'];
+const COL=['#1d4ed8','#f5b700','#38bdf8','#0b2a6f','#fcd34d','#60a5fa','#b45309','#1e3a8a','#facc15','#7dd3fc'];
+const PAY=['UPI','Cash','Debit Card','Credit Card','Net Banking'];
+const PAGES=['Overview','Expenses','Budget','Reports','Savings','Settings'];
+const mem={};const $=s=>document.querySelector(s);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=p=>(p<0?'-':'')+'₹'+(Math.abs(p)/100).toLocaleString('en-IN',{minimumFractionDigits:p%100?2:0,maximumFractionDigits:2});
+const ymOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const label=ym=>{const[y,m]=ym.split('-');return new Date(y,m-1,1).toLocaleString('en-IN',{month:'long',year:'numeric'})};
+const shift=(ym,n)=>{const[y,m]=ym.split('-');return ymOf(new Date(y,m-1+n,1))};
+const S={user:null,data:null,month:ymOf(new Date()),page:'Overview',q:'',cat:''};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function save(){}
+async function api(p,m='GET',b){const r=await fetch('/api'+p,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined,credentials:'same-origin'});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||'Request failed.');return j}
+async function reload(){S.data=await api('/me')}
+const pwOk=p=>p.length>=8&&/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/\d/.test(p);
+const PWMSG='Password needs 8+ characters with an uppercase letter, a lowercase letter and a number.';
+const mailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+async function login(d){S.user=d.email;S.data=d;S.page='Overview';render();if(!Object.keys(S.data.months).length)setup()}
+/* ---------- auth ---------- */
+const SHOWPW=`<label class="sm" style="display:flex;gap:8px;align-items:center;font-weight:500;margin-top:10px"><input type="checkbox" style="width:auto" onchange="['p','p2'].forEach(i=>{const e=document.getElementById(i);if(e)e.type=this.checked?'text':'password'})">Show password</label>`;
+let RESET=new URLSearchParams(location.search).get('reset')||'',tab=RESET?'fp':'in';
+function authView(){const t=(k,n)=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';render()">${n}</button>`;
+let f='';
+if(tab=='in')f=`<label>Email ID</label><input id="e" type="email" autocomplete="username"><label>Password</label><input id="p" type="password" autocomplete="current-password">${SHOWPW}<div class="err" id="er"></div><button class="btn" style="width:100%" onclick="doLogin()">Log in</button><p class="sm mut" style="text-align:center"><a href="#" onclick="tab='fp';render();return false">Forgot password?</a></p>`;
+if(tab=='up')f=`<label>Your name</label><input id="nm" maxlength="80" autocomplete="name"><label>Email ID</label><input id="e" type="email" autocomplete="username"><label>Password</label><input id="p" type="password" autocomplete="new-password"><label>Confirm password</label><input id="p2" type="password" autocomplete="new-password">${SHOWPW}<div class="err" id="er"></div><button class="btn" style="width:100%" onclick="doReg()">Create account</button>`;
+if(tab=='fp')f=RESET?`<label>New password</label><input id="p" type="password" autocomplete="new-password"><label>Confirm new password</label><input id="p2" type="password" autocomplete="new-password">${SHOWPW}<div class="err" id="er"></div><button class="btn" style="width:100%" onclick="doReset()">Set new password</button>`:`<label>Registered email ID</label><input id="e" type="email"><div class="err" id="er"></div><button class="btn" style="width:100%" onclick="doForgot()">Create reset link</button>`;
+$('#app').innerHTML=`<div class="auth card"><div class="brand">Monthwise</div><div class="mut">Your salary, split and spent month by month.</div><div class="tabs">${t('in','Log in')}${t('up','Create account')}</div>${f}</div>`}
+const err=m=>{$('#er').textContent=m};
+async function doLogin(){try{login(await api('/login','POST',{email:$('#e').value,password:$('#p').value}))}catch(x){err(x.message)}}
+async function doReg(){const nm=$('#nm').value.trim(),e=$('#e').value.trim().toLowerCase(),p=$('#p').value;
+if(!nm)return err('Enter your name.');if(!mailOk(e))return err('Enter a valid email address.');if(!pwOk(p))return err(PWMSG);if(p!==$('#p2').value)return err('Passwords do not match.');
+try{login(await api('/register','POST',{name:nm,email:e,password:p}))}catch(x){err(x.message)}}
+async function doForgot(){try{await api('/forgot','POST',{email:$('#e').value});$('#er').style.color='var(--ok)';$('#er').textContent='If this email is registered, a reset link has been created. Open it to choose a new password.'}catch(x){err(x.message)}}
+async function doReset(){const p=$('#p').value;if(!pwOk(p))return err(PWMSG);if(p!==$('#p2').value)return err('Passwords do not match.');
+try{await api('/reset','POST',{token:RESET,password:p});RESET='';history.replaceState(null,'',location.pathname);tab='in';render();toast('Password updated. Log in with the new one.')}catch(x){err(x.message)}}
+async function logout(){try{await api('/logout','POST',{})}catch(x){}S.user=null;S.data=null;tab='in';render()}
+/* ---------- finance logic (all money in paise) ---------- */
+function calc(sal,pct){
+if(!(sal>0))return{err:'Enter a monthly salary above ₹0.'};
+const ks=Object.keys(pct),vals=ks.map(k=>pct[k]);if(vals.some(v=>v<0))return{err:'Percentages cannot be negative.'};
+const sum=vals.reduce((a,b)=>a+b,0),left=100-sum,ok=Math.abs(left)<0.005;let alloc=null;
+if(ok){alloc={};if(sum>0){const raw=ks.map(c=>sal*pct[c]/sum),fl=raw.map(Math.floor);let rem=sal-fl.reduce((a,b)=>a+b,0);raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,rem).forEach(([,i])=>fl[i]++);ks.forEach((c,i)=>alloc[c]=fl[i])}else ks.forEach(c=>alloc[c]=0)}
+return{sum,total:sum,left,ok,alloc}}
+const allCats=()=>S.data.cats.map(c=>c.name),activeCats=()=>S.data.cats.filter(c=>!c.archived).map(c=>c.name);
+const rank=n=>n==SAV?1e6:allCats().indexOf(n);
+const orderNames=a=>[...new Set(a)].sort((x,y)=>rank(x)-rank(y));
+const colorOf=n=>COL[Math.max(0,[...allCats(),SAV].indexOf(n))%COL.length];
+const expCats=e=>[...new Set([...activeCats(),...(e?[e.cat]:[])])];
+const M=()=>S.data.months[S.month]||null;
+const spentIn=ym=>S.data.expenses.filter(e=>e.date.slice(0,7)==ym);
+const sumBy=(list,c)=>list.filter(e=>e.cat==c).reduce((a,e)=>a+e.amt,0);
+function prevCfg(){const k=Object.keys(S.data.months).filter(k=>k<S.month&&S.data.months[k].saved).sort().pop();return k?S.data.months[k]:null}
+function sv(k){const m=S.data.months[k];if(!m||!m.saved)return null;const ex=spentIn(k),ended=k<ymOf(new Date());let over=0,unused=0;
+const names=new Set([...Object.keys(m.alloc),...ex.map(e=>e.cat)]);names.delete(SAV);
+names.forEach(c=>{const d=(m.alloc[c]||0)-sumBy(ex,c);if(d<0)over-=d;else unused+=d});const plan=m.alloc[SAV]||0;return{plan,over,unused,ended,net:plan-over+(ended?unused:0)}}
+/* ---------- shell ---------- */
+function render(){if(!S.user)return authView();if(S.page!='Budget')S.draft=null;
+const name=S.data.name?esc(S.data.name):'there';
+$('#app').innerHTML=`<div class="shell"><aside class="side"><div class="brand">Monthwise</div>${PAGES.map(p=>`<button class="nav ${S.page==p?'on':''}" onclick="S.page='${p}';render()">${p}</button>`).join('')}<button class="nav lo" style="margin-top:auto" onclick="logout()">Log out</button></aside><main>
+<div class="top"><div><h1>Good to see you, ${name}</h1><div class="mut">${label(S.month)}</div></div>
+<div class="row" style="gap:10px;flex-wrap:wrap"><div class="msel"><button aria-label="Previous month" onclick="go(-1)">‹</button><input type="month" value="${S.month}" onchange="if(this.value){S.month=this.value;S.draft=null;render()}" aria-label="Month"><button aria-label="Next month" onclick="go(1)">›</button></div><button class="btn yel" onclick="expForm()">+ Add expense</button></div></div>
+${({Overview,Expenses,Budget,Reports,Savings,Settings})[S.page]()}</main></div>`;
+if(S.page=='Budget')live()}
+const go=n=>{S.month=shift(S.month,n);S.draft=null;render()};
+function modal(h){const m=$('#modal');m.innerHTML=`<div class="card" role="dialog">${h}</div>`;m.classList.add('on')}
+const closeM=()=>$('#modal').classList.remove('on');
+$('#modal').addEventListener('click',e=>{if(e.target.id=='modal'&&S.data&&S.data.name)closeM()});
+/* ---------- setup ---------- */
+function setup(){modal(`<h2>Welcome to Monthwise</h2><p class="mut">A couple of details to start. You can change them later.</p>${S.data.name?'':'<label>Your name</label><input id="s-n">'}<label>Monthly salary for ${label(S.month)} (₹)</label><input id="s-s" type="number" min="1" step="0.01"><div class="err" id="er"></div><button class="btn" style="width:100%" onclick="doSetup()">Continue to budget split</button>`)}
+async function doSetup(){const n=$('#s-n')?$('#s-n').value.trim():S.data.name,s=Math.round($('#s-s').value*100);
+if(!n)return err('Enter your name.');if(!(s>0))return err('Enter a salary above ₹0.');
+try{await api('/profile','PUT',{name:n});await api('/months/'+S.month,'PUT',{salary:s,pct:{},saved:false});await reload();closeM();S.page='Budget';render()}catch(x){err(x.message)}}
+/* ---------- overview ---------- */
+const stat=(sp,al)=>al<=0?(sp>0?'bad':'ok'):sp>al?'bad':sp>=al*.8?'warn':'ok';
+const stCol={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)'};
+function Overview(){const m=M(),ex=spentIn(S.month),tot=ex.reduce((a,e)=>a+e.amt,0),sal=m?m.salary:0;
+const rem=(m&&m.saved?sal-(m.alloc[SAV]||0):sal)-tot;
+let body='';
+if(!m||!m.saved)body=`<div class="card"><h3>Set your budget split</h3><p class="mut">${m?'Your salary is set, but the split is not saved for this month yet.':'No salary or split for '+label(S.month)+' yet.'} Divide your salary across categories to track each one.</p><button class="btn" onclick="S.page='Budget';render()">Open Budget</button></div>`;
+else{const nm=orderNames(Object.keys(m.alloc)),sp=orderNames([...nm,...ex.map(e=>e.cat)]).filter(c=>c!=SAV),seg=nm.filter(c=>m.alloc[c]>0);
+body=`<div class="card" style="margin-bottom:18px"><div class="row"><h3>Where ${label(S.month)} goes</h3><span class="mut sm">Split totals 100%</span></div><div class="ribbon">${seg.map(c=>`<i style="flex:${m.alloc[c]};background:${colorOf(c)}" title="${esc(c)}"></i>`).join('')}</div><div class="legend">${seg.map(c=>`<span><b style="background:${colorOf(c)}"></b>${esc(c)}</span>`).join('')}</div></div><div class="cats">${sp.map(c=>catCard(c,m,ex)).join('')}${saveCard(m)}</div>`}
+const recent=ex.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,5);
+return `<div class="grid3">
+<div class="card"><div class="mut sm">Monthly salary</div><div class="big">${m?fmt(sal):'Not set'}</div><button class="btn ghost sm" onclick="salForm()">${m?'Edit salary':'Enter salary'}</button></div>
+<div class="card"><div class="mut sm">Budget remaining</div><div class="big ${rem<0?'bad':''}">${fmt(rem)}</div><div class="mut sm">${m&&m.saved?'After '+fmt(m.alloc[SAV]||0)+' set aside for savings':'Salary − expenses'}</div></div>
+<div class="card"><div class="mut sm">Monthly expenses</div><div class="big">${fmt(tot)}</div><div class="mut sm">${ex.length} transaction${ex.length==1?'':'s'}</div></div></div>${body}
+${recent.length?`<div class="card" style="margin-top:18px"><div class="row"><h3>Recent expenses</h3><button class="btn ghost sm" onclick="S.page='Expenses';render()">See all</button></div>${recent.map(txRow).join('')}</div>`:''}`}
+function catCard(c,m,ex){const al=m.alloc[c]||0,sp=sumBy(ex,c),st=stat(sp,al),w=al>0?Math.min(100,sp/al*100):(sp>0?100:0);
+const pc=m.salary?(al/m.salary*100):0;
+return `<div class="card"><div class="row"><b>${esc(c)}</b><span class="tag">${pc.toFixed(1).replace(/\.0$/,'')}%</span></div><div class="bar"><i style="width:${w}%;background:${stCol[st]}"></i></div>
+<div class="row sm"><span class="mut">Budget</span><b>${fmt(al)}</b></div><div class="row sm"><span class="mut">Spent</span><b>${fmt(sp)}</b></div><div class="row sm"><span class="mut">${al-sp<0?'Over by':'Remaining'}</span><b class="${st}">${fmt(Math.abs(al-sp))}</b></div></div>`}
+function saveCard(m){const s=sv(S.month),st=s.net<0?'bad':s.over>0?'warn':'ok',w=s.plan>0?Math.min(100,s.over/s.plan*100):(s.over>0?100:0),pc=m.salary?s.plan/m.salary*100:0;
+return `<div class="card"><div class="row"><b>Savings</b><span class="tag">${pc.toFixed(1).replace(/\.0$/,'')}%</span></div><div class="bar"><i style="width:${w}%;background:${stCol[st]}"></i></div><div class="row sm"><span class="mut">Planned</span><b>${fmt(s.plan)}</b></div><div class="row sm"><span class="mut">Used for overspending</span><b class="${s.over?'bad':''}">${fmt(-s.over)}</b></div><div class="row sm"><span class="mut">${s.ended?'Unused budget added':'Unused so far (added at month end)'}</span><b class="ok">+${fmt(s.unused)}</b></div><div class="row sm"><span class="mut">Savings this month</span><b class="${st}">${fmt(s.net)}</b></div></div>`}
+function salForm(){const m=M(),c=prevCfg();modal(`<h2>Salary for ${label(S.month)}</h2><label>Monthly salary (₹)</label><input id="sl" type="number" min="1" step="0.01" value="${m?m.salary/100:''}"><div class="err" id="er"></div><p class="sm mut">Other months are not affected.${m&&m.saved?' Your saved split keeps its percentages, so each category amount follows the new salary.':''}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="closeM()">Cancel</button><button class="btn" onclick="saveSal()">Save salary</button></div>`)}
+async function saveSal(){const s=Math.round($('#sl').value*100);if(!(s>0))return err('Enter a salary above ₹0.');
+let m=M();if(!m){const c=prevCfg();m={salary:s,pct:c?{...c.pct}:{},alloc:null,saved:false};S.data.months[S.month]=m}else m.salary=s;
+try{await api('/months/'+S.month,'PUT',{salary:m.salary,pct:m.pct,saved:m.saved});await reload();closeM();render();toast('Salary saved')}catch(x){await reload();err(x.message)}}
+/* ---------- expenses ---------- */
+const txRow=e=>`<div class="tx"><div><b>${esc(e.name)}</b><div class="mut sm">${esc(e.pay)}${e.notes?' · '+esc(e.notes):''}</div></div><div><span class="tag">${esc(e.cat)}</span></div><div style="text-align:right"><b>${fmt(e.amt)}</b><div><a href="#" class="sm" onclick="expForm(${e.id});return false">Edit</a> <a href="#" class="sm bad" onclick="del(this,${e.id});return false">Delete</a></div></div></div>`;
+async function del(a,id){if(a.dataset.arm){try{await api('/expenses/'+id,'DELETE');await reload();render();toast('Expense deleted')}catch(x){toast(x.message)}}else{a.dataset.arm=1;a.textContent='Confirm?'}}
+function Expenses(){const q=S.q.toLowerCase(),ex=spentIn(S.month).filter(e=>(!S.cat||e.cat==S.cat)&&(!q||(e.name+e.notes).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+let h='',d='';ex.forEach(e=>{if(e.date!=d){d=e.date;h+=`<div class="day">${new Date(d+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</div>`}h+=txRow(e)});
+return `<div class="filters"><input placeholder="Search expenses" value="${esc(S.q)}" oninput="S.q=this.value;keep(this)"><select onchange="S.cat=this.value;render()"><option value="">All categories</option>${allCats().map(c=>`<option ${S.cat==c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+<div class="card">${h||`<p class="mut">No expenses found for ${label(S.month)}. Use Add expense to record one.</p>`}<div class="row sm" style="border-top:1px solid var(--line);padding-top:10px;margin-top:8px"><span class="mut">${ex.length} shown</span><b>${fmt(ex.reduce((a,e)=>a+e.amt,0))}</b></div></div>`}
+function keep(i){const p=i.selectionStart;render();const n=$('.filters input');n.focus();n.setSelectionRange(p,p)}
+function expForm(id){const e=id?S.data.expenses.find(x=>x.id==id):null,td=ymOf(new Date())==S.month?new Date().toISOString().slice(0,10):S.month+'-01';
+const t=new Date();const today=ymOf(t)==S.month?`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`:S.month+'-01';
+modal(`<h2>${e?'Edit':'Add'} expense</h2><label>Description</label><input id="x-n" value="${e?esc(e.name):''}"><label>Amount (₹)</label><input id="x-a" type="number" min="0.01" step="0.01" value="${e?e.amt/100:''}"><label>Category</label><select id="x-c">${expCats(e).map(c=>`<option ${e&&e.cat==c?'selected':''}>${esc(c)}</option>`).join('')}</select><label>Date</label><input id="x-d" type="date" value="${e?e.date:today}"><label>Payment method</label><select id="x-p">${PAY.map(c=>`<option ${e&&e.pay==c?'selected':''}>${c}</option>`).join('')}</select><label>Notes (optional)</label><textarea id="x-t" rows="2">${e?esc(e.notes):''}</textarea><div class="err" id="er"></div><div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="closeM()">Cancel</button><button class="btn" onclick="saveExp(${id||0})">${e?'Save changes':'Add expense'}</button></div>`)}
+async function saveExp(id){const n=$('#x-n').value.trim(),a=Math.round($('#x-a').value*100),d=$('#x-d').value;
+if(!n)return err('Enter a description.');if(!(a>0))return err('Amount must be greater than ₹0.');if(!d)return err('Pick a date.');if(!$('#x-c').value)return err('Add a category on the Budget page first.');
+const o={name:n,amt:a,cat:$('#x-c').value,date:d,pay:$('#x-p').value,notes:$('#x-t').value.trim()};
+try{await api(id?'/expenses/'+id:'/expenses',id?'PUT':'POST',o);await reload()}catch(x){return err(x.message)}
+closeM();S.month=d.slice(0,7);render();toast(id?'Expense updated':'Expense added to '+label(S.month))}
+/* ---------- budget ---------- */
+function Budget(){const m=M(),dr=S.draft,c=dr?{salary:dr.sal,pct:dr.pct}:(m||prevCfg()||{}),sal=c.salary??'',pc=c.pct||{};
+const names=orderNames([...activeCats(),...Object.keys(pc).filter(k=>k!=SAV&&pc[k]>0)]),have=new Set(allCats().map(x=>x.toLowerCase())),sug=SUGG.filter(x=>!have.has(x.toLowerCase()));
+const row=k=>`<div class="brow"><div class="row" style="justify-content:flex-start;gap:8px"><b>${esc(k)}</b>${k==SAV?'':`<a href="#" class="sm bad" data-rm="${esc(k)}" onclick="rmCat(this);return false">Remove</a>`}</div><input type="number" min="0" step="0.01" data-c="${esc(k)}" value="${pc[k]!=null?+(+pc[k]).toFixed(4):''}" oninput="live()" aria-label="${esc(k)} percent"><span class="amt" style="text-align:right"></span></div>`;
+return `<div class="card"><h3>Budget split for ${label(S.month)}</h3><p class="mut sm">Divide your salary into your own categories (rent, food, travel and so on). Savings is always included. Everything together must total exactly 100%.${!m&&!dr&&c.salary?' Prefilled from your last saved month.':''}</p>
+<div style="max-width:300px;margin:6px 0"><label>Monthly salary (₹)</label><input id="b-sal" type="number" min="0" step="0.01" value="${sal===''?'':sal/100}" oninput="live()"></div>
+<div class="brow sm mut"><span>Category</span><span>Percent</span><span style="text-align:right">Amount</span></div>
+${names.map(row).join('')}${row(SAV)}
+<div class="brow" style="background:#f3f7fd;border-radius:10px;padding:10px"><b>Total</b><b id="b-tot"></b><span id="b-amt" style="text-align:right"></span></div>
+<div id="b-msg" class="err" style="font-size:14px"></div><button id="b-save" class="btn" onclick="saveSplit()">Save profile split</button></div>
+<div class="card" style="margin-top:18px"><h3>Your categories</h3><p class="mut sm">Add the categories you spend on, such as Rent, Groceries, Gym or Pets. Your typed percentages stay as they are.</p>
+<div class="row" style="gap:8px"><input id="nc" maxlength="30" placeholder="New category name" onkeydown="if(event.key=='Enter')addCat()"><button class="btn yel" style="white-space:nowrap" onclick="addCat()">Add category</button></div>
+${sug.length?`<div class="legend" style="margin-top:12px;gap:8px">${sug.map(x=>`<button class="tag" style="border:0;cursor:pointer" data-n="${esc(x)}" onclick="addCat(this.dataset.n)">+ ${esc(x)}</button>`).join('')}</div>`:''}</div>`}
+function draftNow(){const{sal,pct}=readB();S.draft={sal,pct}}
+async function addCat(n){n=(n||$('#nc').value).trim();if(!n)return;draftNow();try{await api('/categories','POST',{name:n});await reload();render()}catch(x){toast(x.message)}}
+async function rmCat(a){draftNow();delete S.draft.pct[a.dataset.rm];try{const r=await api('/categories/'+encodeURIComponent(a.dataset.rm),'DELETE');await reload();render();toast(r.archived?'Hidden from new entries. Past records keep it.':'Category removed')}catch(x){toast(x.message)}}
+function readB(){const sal=Math.round(($('#b-sal').value||0)*100),pct={};document.querySelectorAll('[data-c]').forEach(i=>pct[i.dataset.c]=+i.value||0);return{sal,pct,r:calc(sal,pct)}}
+function live(){const{sal,pct,r}=readB(),msg=$('#b-msg'),btn=$('#b-save'),am=document.querySelectorAll('.amt'),ks=[...document.querySelectorAll('[data-c]')].map(i=>i.dataset.c);
+ks.forEach((c,i)=>am[i].textContent=sal>0?fmt(r.alloc?r.alloc[c]:Math.round(sal*pct[c]/100)):'');
+if(r.err){msg.style.color='var(--bad)';msg.textContent=r.err;btn.disabled=true;$('#b-tot').textContent='';$('#b-amt').textContent='';return}
+const t=+r.total.toFixed(2);$('#b-tot').textContent=t+'%';$('#b-amt').textContent=fmt(sal);btn.disabled=!r.ok;
+const l=+Math.abs(r.left).toFixed(2);
+if(r.ok){msg.style.color='var(--ok)';msg.textContent='Split totals 100%. Ready to save.'}
+else if(r.left>0){msg.style.color='var(--warn)';msg.textContent=l+'% (about '+fmt(Math.round(sal*l/100))+') still to allocate.'}
+else{msg.style.color='var(--bad)';msg.textContent='Over by '+l+'%. Reduce a category to reach exactly 100%.'}}
+async function saveSplit(){const{sal,pct,r}=readB();if(r.err||!r.ok)return live();
+try{await api('/months/'+S.month,'PUT',{salary:sal,pct,saved:true});await reload();S.page='Overview';render();toast('Profile split saved')}catch(x){$('#b-msg').style.color='var(--bad)';$('#b-msg').textContent=x.message}}
+/* ---------- reports & savings ---------- */
+function Reports(){const ms=[-5,-4,-3,-2,-1,0].map(n=>shift(S.month,n)),data=ms.map(k=>({k,s:(S.data.months[k]||{}).salary||0,e:spentIn(k).reduce((a,x)=>a+x.amt,0)})),mx=Math.max(1,...data.flatMap(d=>[d.s,d.e])),ex=spentIn(S.month),tot=ex.reduce((a,e)=>a+e.amt,0);
+return `<div class="card"><h3>Salary vs spending</h3><div class="legend"><span><b style="background:var(--acc)"></b>Salary</span><span><b style="background:var(--yel)"></b>Spent</span></div><div class="chart">${data.map(d=>`<div><span><i style="height:${d.s/mx*100}%;background:var(--acc)" title="${fmt(d.s)}"></i><i style="height:${d.e/mx*100}%;background:var(--yel)" title="${fmt(d.e)}"></i></span>${new Date(d.k+'-01T00:00').toLocaleString('en-IN',{month:'short'})}</div>`).join('')}</div></div>
+<div class="card" style="margin-top:18px"><h3>${label(S.month)} by category</h3>${tot?orderNames(ex.map(e=>e.cat)).map(c=>{const v=sumBy(ex,c);return v?`<div style="margin-top:12px"><div class="row sm"><span>${esc(c)}</span><b>${fmt(v)} · ${(v/tot*100).toFixed(1)}%</b></div><div class="bar"><i style="width:${v/tot*100}%;background:${colorOf(c)}"></i></div></div>`:''}).join(''):'<p class="mut">No expenses recorded this month.</p>'}</div>`}
+function Savings(){const keys=Object.keys(S.data.months).sort().reverse().filter(k=>S.data.months[k].saved),rows=keys.map(k=>({k,...sv(k)})),bal=rows.reduce((a,r)=>a+r.net,0),cur=sv(S.month);
+return `<div class="grid3"><div class="card"><div class="mut sm">Savings balance, all months</div><div class="big ${bal<0?'bad':'ok'}">${fmt(bal)}</div><div class="mut sm">Unused budget counts once a month ends</div></div>${cur?`<div class="card"><div class="mut sm">${label(S.month)}</div><div class="big">${fmt(cur.net)}</div><div class="mut sm">${fmt(cur.unused)} unused ${cur.ended?'added to savings':'will be added at month end'}</div></div>`:''}</div>
+<div class="card"><h3>Month by month</h3><p class="mut sm">Savings is set aside, not spent. Overspending in any category is taken from it, and unused budget is added when the month ends.</p>${rows.length?rows.map(r=>`<div class="tx"><div><b>${label(r.k)}</b><div class="mut sm">Planned ${fmt(r.plan)}, overspent ${fmt(r.over)}, unused ${fmt(r.unused)}${r.ended?'':' (pending)'}</div></div><span></span><b class="${r.net<0?'bad':''}">${fmt(r.net)}</b></div>`).join(''):'<p class="mut">Save a budget split to start tracking savings.</p>'}</div>`}
+/* ---------- settings ---------- */
+function Settings(){return `<div class="card" style="max-width:520px"><h3>Profile</h3><label>Name</label><input id="st-n" value="${esc(S.data.name)}"><label>Email</label><input value="${esc(S.user)}" disabled><div style="margin-top:12px"><button class="btn" onclick="saveName()">Save name</button></div>
+<h3 style="margin-top:26px">Change password</h3><label>Current password</label><input id="pw0" type="password"><label>New password</label><input id="pw1" type="password"><div class="err" id="er"></div><button class="btn" onclick="chPw()">Update password</button>
+<h3 style="margin-top:26px">Your data</h3><p class="mut sm">Saved to your Monthwise account, so it follows you across devices.</p><div class="row" style="justify-content:flex-start"><button class="btn ghost" onclick="exportData()">Export JSON</button><button class="btn red" onclick="wipe(this)">Delete all my data</button><button class="btn ghost" onclick="logout()">Log out</button></div></div>`}
+async function chPw(){if(!pwOk($('#pw1').value))return err(PWMSG);try{await api('/password','POST',{current:$('#pw0').value,password:$('#pw1').value});$('#pw0').value=$('#pw1').value='';err('');toast('Password updated')}catch(x){err(x.message)}}
+function exportData(){const a=document.createElement('a');a.href='data:application/json,'+encodeURIComponent(JSON.stringify(S.data,null,2));a.download='monthwise-data.json';a.click()}
+async function wipe(b){if(b.dataset.arm){try{await api('/data','DELETE');await reload();render();toast('All months and expenses deleted')}catch(x){toast(x.message)}}else{b.dataset.arm=1;b.textContent='Click again to confirm'}}
+/* ---------- boot ---------- */
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+if(RESET)render();else api('/me').then(login).catch(()=>render());
+</script></body></html>
